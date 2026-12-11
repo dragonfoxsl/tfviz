@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/danushkastanley/tfviz/internal/input"
 )
 
 const maxBytes = 4 << 20
@@ -42,6 +44,7 @@ type Catalogue struct {
 	rates          map[string]int64
 	version        string
 	usage          map[string]map[string]map[string]int64
+	config         *input.Config
 }
 
 // Load accepts only bounded regular local files. Errors never include paths.

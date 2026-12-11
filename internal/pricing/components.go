@@ -2,6 +2,7 @@ package pricing
 
 import (
 	"math"
+	"slices"
 	"strings"
 
 	"github.com/danushkastanley/tfviz/internal/input"
@@ -48,6 +49,44 @@ var extraEvidence = map[string][]string{
 	"aws_instance":       {"instance_market_options", "spot_instance_request_id", "market_type"},
 	"aws_dynamodb_table": {"replica"},
 	"aws_eip":            {"domain", "public_ipv4_pool", "network_border_group", "customer_owned_ipv4_pool"},
+}
+
+// providerDefaults are what AWS applies when configuration leaves an attribute
+// unset. They price a create only when the planned value is unknown and
+// configuration proves the attribute unset. Attributes only: plan
+// configuration omits dynamic blocks, so EC2 market options stay unpriced.
+// An empty value is satisfied by being unset (network_border_group → region).
+var providerDefaults = map[string]map[string]string{
+	"aws_dynamodb_table":       {"table_class": "STANDARD"},
+	"aws_eip":                  {"domain": "vpc", "public_ipv4_pool": "amazon", "network_border_group": ""},
+	"aws_kms_key":              {"multi_region": "false"},
+	"aws_cloudwatch_log_group": {"log_group_class": "STANDARD"},
+}
+
+// defaults holds the providerDefaults that apply to one resource.
+type defaults map[string]string
+
+// UseConfig lets estimates apply providerDefaults to attributes the plan's
+// configuration leaves unset. Without it, unknown values stay unpriced.
+func (c *Catalogue) UseConfig(config *input.Config) { c.config = config }
+
+func (c *Catalogue) defaultsFor(r input.Resource) defaults {
+	d := defaults{}
+	if !slices.Contains(r.Actions, "create") {
+		return d
+	}
+	for key, value := range providerDefaults[r.Type] {
+		if c.config.Unset(r, key) {
+			d[key] = value
+		}
+	}
+	return d
+}
+
+// unset reports whether key is unknown on v and takes its provider default.
+func (d defaults) unset(v input.Value, key string) bool {
+	_, ok := d[key]
+	return ok && evidence(v, key).Kind() == input.KindUnknown
 }
 
 func selectorKeys(typ string) []string { return services[typ].selectors }

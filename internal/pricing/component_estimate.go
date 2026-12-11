@@ -7,7 +7,7 @@ import (
 	"github.com/danushkastanley/tfviz/internal/input"
 )
 
-func (c *Catalogue) rateKey(typ string, v input.Value) (string, string, bool) {
+func (c *Catalogue) rateKey(typ string, v input.Value, d defaults) (string, string, bool) {
 	region := regionOf(v, typ)
 	if region == "" {
 		return "", "", false
@@ -15,6 +15,9 @@ func (c *Catalogue) rateKey(typ string, v input.Value) (string, string, bool) {
 	selectors := map[string]string{}
 	for _, key := range selectorKeys(typ) {
 		s, ok := selector(v, key)
+		if d.unset(v, key) {
+			s, ok = d[key], true
+		}
 		if !ok {
 			return "", region, false
 		}
@@ -31,7 +34,12 @@ func (c *Catalogue) rateKey(typ string, v input.Value) (string, string, bool) {
 	}
 	if typ == "aws_eip" {
 		domain, _ := v.Field("domain").String()
-		if domain != "vpc" || !emptyOr(v.Field("public_ipv4_pool"), "amazon") || !emptyOr(v.Field("network_border_group"), region) || !emptyOr(v.Field("customer_owned_ipv4_pool"), "") {
+		if d.unset(v, "domain") {
+			domain = d["domain"]
+		}
+		pool := d.unset(v, "public_ipv4_pool") || emptyOr(v.Field("public_ipv4_pool"), "amazon")
+		border := d.unset(v, "network_border_group") || emptyOr(v.Field("network_border_group"), region)
+		if domain != "vpc" || !pool || !border || !emptyOr(v.Field("customer_owned_ipv4_pool"), "") {
 			return "", region, false
 		}
 	}
@@ -45,7 +53,7 @@ func emptyOr(v input.Value, allowed string) bool {
 
 // comparableUsage keeps only metrics that every live side can price, so a
 // delta never compares different component sets.
-func (c *Catalogue) comparableUsage(r input.Resource, action string) (map[string]map[string]int64, []string) {
+func (c *Catalogue) comparableUsage(r input.Resource, action string, d defaults) (map[string]map[string]int64, []string) {
 	sides := map[string]input.Value{"before": r.Before, "after": r.After}
 	if action == "create" {
 		delete(sides, "before")
@@ -60,7 +68,7 @@ func (c *Catalogue) comparableUsage(r input.Resource, action string) (map[string
 		priced := 0
 		for which, v := range sides {
 			_, supplied := c.usage[r.Address][which][comp.name]
-			key, _, known := c.rateKey(r.Type, v)
+			key, _, known := c.rateKey(r.Type, v, d)
 			if _, rated := c.rates[key+"|"+comp.name]; supplied && known && rated {
 				priced++
 			}
@@ -76,8 +84,8 @@ func (c *Catalogue) comparableUsage(r input.Resource, action string) (map[string
 	return included, missing
 }
 
-func (c *Catalogue) componentSide(typ string, v input.Value, usage map[string]int64) (*int64, string, bool) {
-	key, region, ok := c.rateKey(typ, v)
+func (c *Catalogue) componentSide(typ string, v input.Value, d defaults, usage map[string]int64) (*int64, string, bool) {
+	key, region, ok := c.rateKey(typ, v, d)
 	if !ok {
 		return nil, region, false
 	}

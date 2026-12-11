@@ -141,10 +141,19 @@ the cluster-hour charge only, not partition-hours, data or storage. Elastic
 IP estimates cover one standard AWS-provided regional VPC address, not
 customer-owned, custom-pool, or non-regional network border groups. DynamoDB estimates
 cover on-demand request charges only: the plan must record an empty replica
-list, and an unset table class is priced as `STANDARD` (an unknown one is not
-estimated). Provide billed monthly request units,
-not API call counts. Storage, backups, global tables and provisioned capacity
-are not estimated.
+list, and a null or empty table class is priced as `STANDARD`. Provide billed
+monthly request units, not API call counts. Storage, backups, global tables
+and provisioned capacity are not estimated.
+
+On a create, some attributes are unknown until apply. When the plan's
+configuration shows the attribute is not set, tfviz prices AWS's default:
+an Elastic IP's domain (`vpc`), address pool (Amazon) and network border group
+(its region); a KMS key's `multi_region` (`false`); a log group's
+`log_group_class` and a DynamoDB table's `table_class` (`STANDARD`). An
+attribute set to a value known only after apply stays unestimated. EC2 market
+options are a block, which plan configuration does not record when it is
+`dynamic`, so a new EC2 instance whose market options are unknown is not
+estimated. See [ADR 0007](decisions/0007-provider-defaults-for-unset-attributes.md).
 
 Currency is one three-uppercase-letter code for the entire catalogue. Amounts
 use two decimal places (one displayed minor unit is 1/100 catalogue currency

@@ -44,7 +44,8 @@ func (c *Catalogue) Estimate(r input.Resource) *model.CostEstimate {
 		}
 	}
 	action := strings.Join(r.Actions, ",")
-	included, missing := c.comparableUsage(r, action)
+	d := c.defaultsFor(r)
+	included, missing := c.comparableUsage(r, action, d)
 	fixed := services[r.Type].base.name != ""
 	priced := false
 	side := func(v input.Value, which string) (*int64, string) {
@@ -64,7 +65,7 @@ func (c *Catalogue) Estimate(r input.Resource) *model.CostEstimate {
 			}
 			usage = c.usage[r.Address][which]
 		}
-		amount, region, used := c.componentSide(r.Type, v, usage)
+		amount, region, used := c.componentSide(r.Type, v, d, usage)
 		out.UsageIncluded = out.UsageIncluded || used
 		priced = priced || amount != nil
 		return amount, region

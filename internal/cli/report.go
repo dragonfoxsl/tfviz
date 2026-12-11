@@ -149,6 +149,9 @@ func buildReport(kind input.SnapshotKind, opts reportOptions, env Env) (*model.R
 	if err != nil {
 		return nil, err
 	}
+	if catalogue != nil {
+		catalogue.UseConfig(snap.Config)
+	}
 	if opts.usageFile != "" {
 		if err := catalogue.LoadUsage(opts.usageFile, snap.Resources); err != nil {
 			return nil, err
