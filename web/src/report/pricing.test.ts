@@ -83,7 +83,7 @@ describe("offline pricing", () => {
     report.resources[0].cost.missing_usage = ["processed_gb"];
     report.pricing.usage_omitted_resources = 3;
     const html = inspector(report);
-    for (const text of ["Fixed resource charge only", "Price can vary with usage", "processed_gb", "usage file"]) {
+    for (const text of ["Fixed resource charge only", "Price can vary with usage", "processed_gb", "usage file", "matching rates"]) {
       expect(html).toContain(text);
     }
     expect(header(report)).toContain("Resources with usage charges not included: 3");

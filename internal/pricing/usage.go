@@ -60,15 +60,15 @@ func (c *Catalogue) ReadUsage(r io.Reader, resources []input.Resource) error {
 	if !ok || len(entries) > 10000 {
 		return invalidUsage
 	}
-	types := map[string]string{}
+	eligible := map[string]input.Resource{}
 	for _, r := range resources {
 		if _, ok := services[r.Type]; ok && r.Mode == "managed" && r.Provider == "hashicorp/aws" && !r.Importing {
-			types[r.Address] = r.Type
+			eligible[r.Address] = r
 		}
 	}
 	usage := map[string]map[string]map[string]int64{}
 	for address, raw := range entries {
-		typ, ok := types[address]
+		resource, ok := eligible[address]
 		if !ok {
 			return invalidUsage
 		}
@@ -85,10 +85,16 @@ func (c *Catalogue) ReadUsage(r io.Reader, resources []input.Resource) error {
 			if !ok {
 				return invalidUsage
 			}
+			if len(metrics) > 0 && len(resource.Actions) == 1 {
+				action := resource.Actions[0]
+				if (action == "create" && side == "before") || (action == "delete" && side == "after") {
+					return errors.New("invalid usage data: supply only after usage for creates and only before usage for deletes")
+				}
+			}
 			usage[address][side] = map[string]int64{}
 			for name, raw := range metrics {
-				comp, ok := lookupComponent(typ, name)
-				if !ok || comp.name == services[typ].base.name {
+				comp, ok := lookupComponent(resource.Type, name)
+				if !ok || comp.name == services[resource.Type].base.name {
 					return invalidUsage
 				}
 				var text string

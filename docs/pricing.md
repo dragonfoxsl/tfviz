@@ -55,6 +55,24 @@ unestimated resource. Even with usage supplied, these are partial estimates:
 unmodeled charges, discounts and taxes remain excluded. Replace the fixtures
 with your own plan, reviewed catalogue and usage assumptions for real decisions.
 
+## Look up AWS public list prices
+
+```bash
+bin/tfviz price-query --service-code AmazonEC2 --product-region us-east-1
+```
+
+This opt-in command requires AWS CLI v2 and credentials with
+`pricing:GetProducts`. Use `--profile` to select a profile, `--sku` to narrow
+the lookup, and `--next-token` with the response's `NextToken` for another page.
+The command queries the Pricing endpoint in `us-east-1`; `--product-region`
+filters the product's region, not the endpoint. It prints AWS's JSON response
+to stdout. It does not read a plan, upload usage, or change a catalogue.
+
+Review the product, terms, unit, tiers, and public list price before copying
+a matching rate into your local catalogue. These are not your negotiated rates
+or actual charges. `tfviz plan --pricing-file … --offline` still uses the local
+catalogue only. See [ADR 0006](decisions/0006-opt-in-price-query.md).
+
 ## Catalogue version 2
 
 This example is **synthetic test data, not current or historical AWS pricing**:
@@ -107,13 +125,26 @@ are written as the strings `"true"` and `"false"`.
 | `aws_sqs_queue` | `fifo_queue` | none | `requests` (request) |
 | `aws_sns_topic` | `fifo_topic` | none | `publish_requests` (request), `http_deliveries` (delivery) |
 | `aws_cloudwatch_log_group` | `log_group_class` | none | `ingested_gb` (GB), `stored_gb_month` (GB-month) |
+| `aws_msk_cluster` | `broker_node_group_info.instance_type` | `broker_hours` (broker-hour), × `number_of_broker_nodes` | — |
+| `aws_dynamodb_table` | `billing_mode`, `table_class` | none | `read_request_units` (read-request-unit), `write_request_units` (write-request-unit) |
+| `aws_eip` | none | `address_hours` (hour) | — |
+| `aws_msk_serverless_cluster` | none | `cluster_hours` (hour) | — |
 
 AMI matching is intentional: the rate supplier must account for that image's
 operating system and licensing. Only EC2 default tenancy, without Spot/market
 options, is supported. The RDS hourly rate must already cover the selected
 Single-AZ or Multi-AZ deployment; tfviz does not multiply it again. Only
 Interface VPC endpoints are estimated. Aurora cluster instances and resource
-types not listed are not estimated.
+types not listed are not estimated. MSK estimates cover provisioned brokers
+only, not storage, throughput or transfer. MSK Serverless estimates cover
+the cluster-hour charge only, not partition-hours, data or storage. Elastic
+IP estimates cover one standard AWS-provided regional VPC address, not
+customer-owned, custom-pool, or non-regional network border groups. DynamoDB estimates
+cover on-demand request charges only: the plan must record an empty replica
+list, and an unset table class is priced as `STANDARD` (an unknown one is not
+estimated). Provide billed monthly request units,
+not API call counts. Storage, backups, global tables and provisioned capacity
+are not estimated.
 
 Currency is one three-uppercase-letter code for the entire catalogue. Amounts
 use two decimal places (one displayed minor unit is 1/100 catalogue currency
@@ -131,6 +162,7 @@ most six fractional places. Usage files need a version 2 catalogue.
 
 Usage is keyed by Terraform address. Quantities are **monthly**, and each side
 of the change is separate: tfviz never copies `before` to `after`.
+Supply quantities only for `after` on creates and only for `before` on deletes.
 
 ```json
 {
@@ -162,13 +194,13 @@ or addresses from this file, only the amounts computed from them.
 | Fixed charge, some or no usage supplied | The fixed charge, and any usage that can be compared, with a warning naming the metrics left out |
 | Fixed charge, nothing tfviz can take as usage | The fixed charge, with a warning that other usage can change the price |
 | Usage-only resource, no usage supplied | **Not estimated**, with a warning naming the metrics to supply |
-| Usage-only resource, some usage supplied | The supplied usage, with a warning naming the rest |
+| Usage-only resource, some usage supplied | Comparable usage, with a warning naming the metrics left out |
 
-With a fixed charge, a metric counts only if every side of the change can price
-it. An update with usage for `after` alone therefore shows the fixed charge on
-both sides and names that metric in the warning, so the delta never compares
-different sets of charges. Supply both `before` and `after` to include it. The
-same applies to usage supplied without a matching rate.
+A usage metric contributes to the delta only if every existing side of the
+change has both a quantity and a matching rate. An S3 update with GET quantities
+on both sides and PUT quantities only before can still compare GET costs. PUT
+is listed as excluded. With no comparable usage, a fixed charge can still be
+compared; a usage-only resource may show a one-sided estimate but no delta.
 
 The header counts how many resources have usage charges left out.
 

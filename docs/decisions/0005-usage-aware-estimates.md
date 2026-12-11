@@ -21,7 +21,7 @@ that the price can vary, naming the left-out metrics from the fixed vocabulary
 in an optional typed `missing_usage` list. A usage-only resource with no usage
 stays **Not estimated**: missing usage is never zero.
 
-With a fixed charge, a metric counts only if every live side of the change can
+For a cost comparison, a metric counts only if every live side of the change can
 price it, so a delta never compares different sets of charges. The report model
 gains `missing_usage` and a `usage_omitted_resources` count. Neither carries
 user input. Sensitivity withholds the estimate and its warning.

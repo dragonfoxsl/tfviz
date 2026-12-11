@@ -40,6 +40,20 @@ test("one unavailable cost side never becomes zero or a delta", async ({ page })
   await expect(amounts).toHaveText(["USD 0.01 →", "Not estimated", "Not estimated"]);
 });
 
+test("v2 offline report compares matched usage and names excluded components", async ({ page }) => {
+  await page.context().route(/^(?!file:)/, (route) => route.abort());
+  await page.goto(fileUrl(REPORTS.pricingUsage));
+  await page.getByRole("button", { name: /usage_example/ }).first().click();
+  const inspector = page.locator(".inspector");
+  const summary = page.getByRole("region", { name: "Estimated resource-cost subtotal" });
+  for (const container of [summary, inspector]) {
+    await expect(container.locator(".pricing-amounts dd")).toHaveText(["USD 1.00 →", "USD 2.00", "USD +1.00"]);
+  }
+  await expect(inspector.locator(".pricing-warning")).toContainText("put_requests");
+  await expect(inspector.locator(".pricing-warning")).not.toContainText("get_requests");
+  await expect(summary).toContainText("Resources with usage charges not included: 1");
+});
+
 for (const safe of [false, true]) {
   test(`real exporter pricing stays offline${safe ? " with safe-share" : ""}`, async ({ page }, info) => {
     const path = safe ? REPORTS.pricingSafe : REPORTS.pricing;

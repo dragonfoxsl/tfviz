@@ -15,7 +15,7 @@ Thank you for helping. tfviz handles sensitive infrastructure data, so changes a
 ```bash
 make test
 make build
-make e2e        # first run: pnpm --dir web exec playwright install
+make e2e        # first run: (cd web && pnpm exec playwright install)
 make fixtures   # needs Terraform and OpenTofu; makes no AWS API calls
 ```
 

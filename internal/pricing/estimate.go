@@ -24,10 +24,7 @@ func (c *Catalogue) Estimate(r input.Resource) *model.CostEstimate {
 	if !supported || r.Mode != "managed" || r.Provider != "hashicorp/aws" || r.Importing {
 		return out
 	}
-	relevant := append(append([]string{}, keys...), "region", "arn")
-	if r.Type == "aws_instance" {
-		relevant = append(relevant, "instance_market_options", "spot_instance_request_id", "market_type")
-	}
+	relevant := append(append(append([]string{}, keys...), "region", "arn"), extraEvidence[r.Type]...)
 	if c.version == "2" && services[r.Type].base.quantity != "" {
 		relevant = append(relevant, services[r.Type].base.quantity)
 	}
@@ -55,8 +52,9 @@ func (c *Catalogue) Estimate(r input.Resource) *model.CostEstimate {
 			return c.side(r.Type, v)
 		}
 		usage := included[which]
-		if !fixed {
-			// Nothing to fall back to: an omitted monthly quantity is not zero.
+		if !fixed && len(usage) == 0 {
+			// With no comparable usage, retain a one-sided estimate where possible.
+			// Never price different sets on both sides or treat omitted usage as zero.
 			for _, metrics := range c.usage[r.Address] {
 				for name := range metrics {
 					if _, ok := c.usage[r.Address][which][name]; !ok {

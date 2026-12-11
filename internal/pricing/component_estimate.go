@@ -23,12 +23,28 @@ func (c *Catalogue) rateKey(typ string, v input.Value) (string, string, bool) {
 	if !validSelectors(typ, selectors) || (typ == "aws_instance" && !onDemand(v)) {
 		return "", region, false
 	}
+	if typ == "aws_dynamodb_table" {
+		replicas := v.Field("replica")
+		if replicas.Kind() != input.KindList || len(replicas.Items()) != 0 {
+			return "", region, false
+		}
+	}
+	if typ == "aws_eip" {
+		domain, _ := v.Field("domain").String()
+		if domain != "vpc" || !emptyOr(v.Field("public_ipv4_pool"), "amazon") || !emptyOr(v.Field("network_border_group"), region) || !emptyOr(v.Field("customer_owned_ipv4_pool"), "") {
+			return "", region, false
+		}
+	}
 	return identity(typ, region, selectors), region, true
 }
 
-// comparableUsage picks the usage each live side prices. With a fixed charge a
-// metric counts only if every live side can price it, so a delta never compares
-// different component sets. Metrics left out are named from the fixed vocabulary.
+func emptyOr(v input.Value, allowed string) bool {
+	s, ok := v.String()
+	return v.Kind() == input.KindNull || (ok && (s == "" || s == allowed))
+}
+
+// comparableUsage keeps only metrics that every live side can price, so a
+// delta never compares different component sets.
 func (c *Catalogue) comparableUsage(r input.Resource, action string) (map[string]map[string]int64, []string) {
 	sides := map[string]input.Value{"before": r.Before, "after": r.After}
 	if action == "create" {
@@ -55,9 +71,7 @@ func (c *Catalogue) comparableUsage(r input.Resource, action string) (map[string
 			}
 			continue
 		}
-		if spec.base.name != "" || priced == 0 {
-			missing = append(missing, comp.name)
-		}
+		missing = append(missing, comp.name)
 	}
 	return included, missing
 }
@@ -102,7 +116,7 @@ func (c *Catalogue) componentSide(typ string, v input.Value, usage map[string]in
 }
 
 func onDemand(v input.Value) bool {
-	for _, key := range []string{"instance_market_options", "spot_instance_request_id", "market_type"} {
+	for _, key := range extraEvidence["aws_instance"] {
 		value := v.Field(key)
 		s, isString := value.String()
 		empty := value.Kind() == input.KindNull || (key == "instance_market_options" && value.Kind() == input.KindList && len(value.Items()) == 0) || (key != "instance_market_options" && isString && s == "")

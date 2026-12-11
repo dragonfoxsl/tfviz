@@ -42,6 +42,8 @@ func Run(args []string, env Env) int {
 		return runReport(input.KindState, args[1:], env)
 	case "explore":
 		return runExplore(args[1:], env)
+	case "price-query":
+		return runPriceQuery(args[1:], env)
 	case "version", "--version":
 		fmt.Fprintf(env.Stdout, "tfviz %s\n", env.Version)
 		return ExitOK
@@ -61,10 +63,11 @@ Usage:
   terraform show -json        | tfviz state --input - --output state-report.html
 
 Commands:
-  plan      Generate a review report from an exported plan (show -json)
-  state     Generate a report from state (file, show -json or s3://)
-  explore   Explore state in your browser through a local, private server
-  version   Print the version
+  plan         Generate a review report from an exported plan (show -json)
+  state        Generate a report from state (file, show -json or s3://)
+  explore      Explore state in your browser through a local, private server
+  price-query  Query the AWS Price List API (requires AWS CLI v2)
+  version      Print the version
 
 Run "tfviz <command> --help" for options.
 `

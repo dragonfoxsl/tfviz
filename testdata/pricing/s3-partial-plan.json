@@ -1,0 +1,6 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {"address":"aws_s3_bucket.usage_example","mode":"managed","type":"aws_s3_bucket","name":"usage_example","provider_name":"registry.terraform.io/hashicorp/aws","change":{"actions":["update"],"before":{"region":"us-east-1"},"after":{"region":"us-east-1"}}}
+  ]
+}

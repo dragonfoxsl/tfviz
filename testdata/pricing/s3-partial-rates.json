@@ -1,0 +1,7 @@
+{
+  "version":"2", "currency":"USD", "as_of":"2026-01-01",
+  "rates":[
+    {"resource_type":"aws_s3_bucket","region":"us-east-1","selectors":{},"component":"get_requests","unit":"request","unit_price":"0.1"},
+    {"resource_type":"aws_s3_bucket","region":"us-east-1","selectors":{},"component":"put_requests","unit":"request","unit_price":"0.1"}
+  ]
+}

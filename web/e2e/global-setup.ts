@@ -28,6 +28,8 @@ export default function globalSetup() {
   const partialPath = `${REPORTS.dir}pricing-partial.plan.json`;
   writeFileSync(partialPath, JSON.stringify(partialPlan));
   tfviz(partialPath, REPORTS.pricingPartial, "--pricing-file", rates, "--offline");
+  const s3Fixture = (part: string) => fileURLToPath(new URL(`../../testdata/pricing/s3-partial-${part}.json`, import.meta.url));
+  tfviz(s3Fixture("plan"), REPORTS.pricingUsage, "--pricing-file", s3Fixture("rates"), "--usage-file", s3Fixture("usage"), "--offline");
   execFileSync(`${REPORTS.dir}tfviz`, ["state", "--input", fixtureState, "--output", REPORTS.state, "--force"], { cwd: repoRoot, stdio: "inherit" });
   for (const [html, doc, extra] of [
     [REPORTS.hostile, hostilePlan(), ["--title", HOSTILE_TEXT]],

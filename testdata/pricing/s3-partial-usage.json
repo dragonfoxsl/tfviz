@@ -1,0 +1,1 @@
+{"version":"1","resources":{"aws_s3_bucket.usage_example":{"before":{"get_requests":"10","put_requests":"10"},"after":{"get_requests":"20"}}}}

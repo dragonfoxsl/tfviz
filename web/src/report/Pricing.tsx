@@ -67,7 +67,7 @@ function UsageWarning({ cost }: { cost: Estimate | undefined }) {
   if (missing.length > 0) {
     return <p className="pricing-warning">
       {comparable && !cost?.usage_included ? "Fixed resource charge only. " : ""}
-      Price can vary with usage. Not included: <code>{missing.join(", ")}</code>. Add to a usage file to include.
+      Price can vary with usage. Not included in the comparison: <code>{missing.join(", ")}</code>. Check the usage file for quantities and the pricing catalogue for matching rates on each applicable side.
     </p>;
   }
   if (comparable && !cost?.usage_included) {

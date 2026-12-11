@@ -56,7 +56,7 @@
         "usage_included": { "type": "boolean" },
         "missing_usage": {
           "type": "array", "uniqueItems": true, "maxItems": 12,
-          "items": { "enum": ["processed_gb", "capacity_unit_hours", "requests", "api_requests", "standard_storage_gb_month", "get_requests", "put_requests", "compute_gb_seconds", "publish_requests", "http_deliveries", "ingested_gb", "stored_gb_month"] }
+          "items": { "enum": ["processed_gb", "capacity_unit_hours", "requests", "api_requests", "standard_storage_gb_month", "get_requests", "put_requests", "compute_gb_seconds", "publish_requests", "http_deliveries", "ingested_gb", "stored_gb_month", "read_request_units", "write_request_units"] }
         }
       }
     },

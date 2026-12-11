@@ -283,6 +283,8 @@ export interface CostEstimate {
         | "http_deliveries"
         | "ingested_gb"
         | "stored_gb_month"
+        | "read_request_units"
+        | "write_request_units"
       ]
     | [
         (
@@ -298,6 +300,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -312,6 +316,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -328,6 +334,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -342,6 +350,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -356,6 +366,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -372,6 +384,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -386,6 +400,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -400,6 +416,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -414,6 +432,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -430,6 +450,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -444,6 +466,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -458,6 +482,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -472,6 +498,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -486,6 +514,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -502,6 +532,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -516,6 +548,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -530,6 +564,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -544,6 +580,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -558,6 +596,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -572,6 +612,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -588,6 +630,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -602,6 +646,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -616,6 +662,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -630,6 +678,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -644,6 +694,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -658,6 +710,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -672,6 +726,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -688,6 +744,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -702,6 +760,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -716,6 +776,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -730,6 +792,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -744,6 +808,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -758,6 +824,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -772,6 +840,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -786,6 +856,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -802,6 +874,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -816,6 +890,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -830,6 +906,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -844,6 +922,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -858,6 +938,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -872,6 +954,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -886,6 +970,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -900,6 +986,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -914,6 +1002,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -930,6 +1020,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -944,6 +1036,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -958,6 +1052,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -972,6 +1068,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -986,6 +1084,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1000,6 +1100,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1014,6 +1116,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1028,6 +1132,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1042,6 +1148,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1056,6 +1164,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -1072,6 +1182,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1086,6 +1198,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1100,6 +1214,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1114,6 +1230,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1128,6 +1246,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1142,6 +1262,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1156,6 +1278,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1170,6 +1294,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1184,6 +1310,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1198,6 +1326,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1212,6 +1342,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ]
     | [
@@ -1228,6 +1360,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1242,6 +1376,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1256,6 +1392,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1270,6 +1408,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1284,6 +1424,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1298,6 +1440,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1312,6 +1456,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1326,6 +1472,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1340,6 +1488,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1354,6 +1504,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1368,6 +1520,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         ),
         (
           | "processed_gb"
@@ -1382,6 +1536,8 @@ export interface CostEstimate {
           | "http_deliveries"
           | "ingested_gb"
           | "stored_gb_month"
+          | "read_request_units"
+          | "write_request_units"
         )
       ];
 }

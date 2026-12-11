@@ -13,6 +13,7 @@ export const REPORTS = {
   pricing: `${dir}pricing.html`,
   pricingSafe: `${dir}pricing-safe.html`,
   pricingPartial: `${dir}pricing-partial.html`,
+  pricingUsage: `${dir}pricing-usage.html`,
 } as const;
 
 export const fileUrl = (path: string) => pathToFileURL(path).href;

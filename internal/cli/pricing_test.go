@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -92,6 +93,45 @@ func TestPricingCLIFailures(t *testing.T) {
 		}
 		if _, err := os.Stat(output); !os.IsNotExist(err) {
 			t.Fatal("output written on failure")
+		}
+	}
+}
+
+func TestPricingCLIRejectsUsageOnAbsentSide(t *testing.T) {
+	const queue = `{"region":"us-east-1","fifo_queue":false}`
+	rates := testutil.RepoPath("testdata/pricing/synthetic-rates-v2.json")
+	for _, tc := range []struct{ action, before, after, valid, absent string }{
+		{"create", "null", queue, "after", "before"},
+		{"delete", queue, "null", "before", "after"},
+	} {
+		for _, side := range []string{tc.absent, tc.valid} {
+			t.Run(tc.action+"/"+side, func(t *testing.T) {
+				dir := t.TempDir()
+				usage, output := filepath.Join(dir, "usage.json"), filepath.Join(dir, "report.html")
+				const address = "aws_sqs_queue.private_usage"
+				doc := fmt.Sprintf(`{"version":"1","resources":{%q:{%q:{"requests":"10"}}}}`, address, side)
+				if err := os.WriteFile(usage, []byte(doc), 0600); err != nil {
+					t.Fatal(err)
+				}
+				plan := fmt.Sprintf(`{"format_version":"1.2","resource_changes":[{"address":%q,"mode":"managed","type":"aws_sqs_queue","name":"private_usage","provider_name":"registry.terraform.io/hashicorp/aws","change":{"actions":[%q],"before":%s,"after":%s}}]}`, address, tc.action, tc.before, tc.after)
+				result := run(t, []byte(plan), "plan", "--input", "-", "--output", output, "--pricing-file", rates, "--usage-file", usage, "--offline")
+				if side == tc.absent {
+					if result.code != ExitFailure || !strings.Contains(result.stderr, "invalid usage data") || strings.Contains(result.stderr, address) {
+						t.Fatalf("expected sanitized usage error, got %d: %s", result.code, result.stderr)
+					}
+					if _, err := os.Stat(output); !os.IsNotExist(err) {
+						t.Fatalf("expected no report, stat returned %v", err)
+					}
+					return
+				}
+				if result.code != ExitOK {
+					t.Fatalf("%d: %s", result.code, result.stderr)
+				}
+				page, err := os.ReadFile(output)
+				if err != nil || !bytes.Contains(page, []byte(fmt.Sprintf(`"%s_monthly_cents":100`, side))) {
+					t.Fatalf("expected 100 cents on %s (read error: %v)", side, err)
+				}
+			})
 		}
 	}
 }
