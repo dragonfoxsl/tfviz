@@ -20,18 +20,18 @@ fmt-check:
 
 # Builds the interface bundle and places it where the Go renderer embeds it.
 web: web-install
-	pnpm --dir web run build
+	cd web && pnpm run build
 	mkdir -p internal/report/html/dist
 	cp web/dist/tfviz.js web/dist/tfviz.css web/dist/THIRD_PARTY_NOTICES.txt internal/report/html/dist/
 
 web-install:
-	pnpm --dir web install --frozen-lockfile
+	cd web && pnpm install --frozen-lockfile
 
 web-test: web-install
-	pnpm --dir web run schema:check
-	pnpm --dir web run typecheck
-	pnpm --dir web run lint
-	pnpm --dir web run test
+	cd web && pnpm run schema:check
+	cd web && pnpm run typecheck
+	cd web && pnpm run lint
+	cd web && pnpm run test
 
 # Regenerates THIRD_PARTY_NOTICES.md for the binary and embedded web bundle.
 notices: web
@@ -42,9 +42,9 @@ snapshot: web
 	goreleaser release --snapshot --clean --skip=sbom
 
 # Opens generated reports over file:// in Chromium, Firefox and WebKit.
-# First run: pnpm --dir web exec playwright install chromium firefox webkit
+# First run: (cd web && pnpm exec playwright install chromium firefox webkit)
 e2e: web
-	pnpm --dir web run e2e
+	cd web && pnpm run e2e
 
 # Regenerates producer JSON for the synthetic stack. Needs terraform and tofu.
 # Only `init` touches the network (provider download); no AWS calls are made.
@@ -65,5 +65,5 @@ site-check:
 # Regenerates the site's demo reports and screenshots, then the site.
 # Needs the unzipped AWS Architecture Icons pack: make site-assets ICONS=~/aws-icons
 site-assets: web
-	pnpm --dir web exec node scripts/site-assets.mjs --icons "$(ICONS)"
+	cd web && pnpm exec node scripts/site-assets.mjs --icons "$(ICONS)"
 	$(GO) run ./scripts/site

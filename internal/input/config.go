@@ -39,6 +39,7 @@ type Config struct {
 type configResource struct {
 	providerKey string
 	refs        map[string][]string // dotted attribute path → references
+	set         map[string]bool     // top-level names with an expression; names only, never values
 }
 
 func buildConfig(doc *configurationJSON) *Config {
@@ -49,9 +50,12 @@ func buildConfig(doc *configurationJSON) *Config {
 
 func (c *Config) index(path string, m moduleConfigJSON) {
 	for _, r := range m.Resources {
-		refs := map[string][]string{}
+		refs, set := map[string][]string{}, map[string]bool{}
 		flattenRefs("", r.Expressions, refs)
-		c.resources[configKey(path, r.Mode, r.Type, r.Name)] = configResource{providerKey: r.ProviderConfigKey, refs: refs}
+		for name := range r.Expressions {
+			set[name] = true
+		}
+		c.resources[configKey(path, r.Mode, r.Type, r.Name)] = configResource{providerKey: r.ProviderConfigKey, refs: refs, set: set}
 	}
 	for name, call := range m.ModuleCalls {
 		child := joinPath(path, "module."+name)
@@ -87,6 +91,17 @@ func flattenRefs(prefix string, node any, out map[string][]string) {
 			flattenRefs(prefix, child, out)
 		}
 	}
+}
+
+// Unset reports whether configuration proves r leaves a top-level attribute
+// unset: the resource's configuration is present and has no expression for it.
+// Plan configuration omits dynamic blocks, so never use this for a block.
+func (c *Config) Unset(r Resource, attr string) bool {
+	if c == nil {
+		return false
+	}
+	res, ok := c.resources[configKey(staticPath(r.Module), r.Mode, r.Type, r.Name)]
+	return ok && !res.set[attr]
 }
 
 // References returns the absolute addresses an attribute's configuration

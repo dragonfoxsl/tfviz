@@ -15,6 +15,8 @@ This page tracks progress against [the implementation plan](implementation-plan.
 
 Since M4: official AWS icons through a user-supplied pack (`--icons`, [ADR 0002](decisions/0002-user-supplied-provider-icons.md)). Relationship lines are routed around cards ([ADR 0003](decisions/0003-orthogonal-edge-routing.md)).
 
+Offline pricing: opt-in plan estimates for 20 AWS resource types from local rate catalogues, with optional monthly usage. A separate opt-in AWS Price List query helps users look up public rates ([pricing.md](pricing.md)). Reports remain offline and are not full bills.
+
 ## Release checklist (plan §19)
 
 | Criterion | State | Evidence |
